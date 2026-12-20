@@ -1411,6 +1411,24 @@ a.pill:hover{ text-decoration: none; }
   transition: color .2s ease, text-decoration-color .2s ease;
 }
 .post-content a:hover{ color: var(--amber-2); text-decoration-color: var(--amber-2); }
+/* buttons placed inside post body must keep their own colors, not the link teal */
+.post-content a.btn{
+  text-decoration: none;
+  text-underline-offset: 0;
+}
+.post-content a.btn--primary,
+.post-content a.btn--primary:hover{
+  color: #1A1206;
+  text-decoration: none;
+}
+.post-content a.btn--ghost{
+  color: var(--text);
+  text-decoration: none;
+}
+.post-content a.btn--ghost:hover{
+  color: var(--teal);
+  text-decoration: none;
+}
 
 /* inline code */
 .post-content code{
