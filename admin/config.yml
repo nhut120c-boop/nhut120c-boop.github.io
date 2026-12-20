@@ -15,8 +15,11 @@ collections:
     fields:
       - {label: "Layout", name: "layout", widget: "hidden", default: "post"}
       - {label: "Title", name: "title", widget: "string"}
-      - {label: "Tags", name: "tags", widget: "list", default: ["writeup", "ctf"]}
-      - {label: "Body", name: "body", widget: "markdown", default: "{% raw %}\n\nWrite your CTF writeup or study note here...\n\n{% endraw %}"}
+      - {label: "Tags", name: "tags", widget: "list", default: ["writeup", "ctf"], hint: "Use 'writeup' for CTF writeups, 'note' for study notes"}
+      - {label: "Category", name: "category", widget: "string", required: false}
+      - {label: "Excerpt", name: "excerpt", widget: "text", required: false}
+      - {label: "GitHub Repo URL", name: "repo_url", widget: "string", required: false}
+      - {label: "Body", name: "body", widget: "markdown", default: "Write your CTF writeup or study note here..."}
 
   - name: "projects"
     label: "Projects"
@@ -41,15 +44,33 @@ collections:
             name: "ctf"
             widget: "list"
             fields:
-              - {label: "Event Name", name: "name", widget: "string"}
-              - {label: "Type (Image / PDF)", name: "type", widget: "string"}
-              - {label: "File Path (or Upload)", name: "url", widget: "file"}
-              - {label: "Description", name: "desc", widget: "string"}
-          - label: "Academic Exhibits"
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Stamp / Badge", name: "stamp", widget: "string", default: "CERTIFICATE"}
+              - {label: "Date", name: "date", widget: "string"}
+              - {label: "Description (HTML allowed)", name: "description", widget: "text"}
+              - {label: "Meta", name: "meta", widget: "string", required: false}
+              - {label: "Certificate file path", name: "cer", widget: "string", required: false, hint: "e.g. /cer/my-certificate.pdf or /cer/my-certificate.jpg"}
+          - label: "AI & Hackathon Exhibits"
+            name: "ai"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Stamp / Badge", name: "stamp", widget: "string", default: "CERTIFICATE"}
+              - {label: "Date", name: "date", widget: "string"}
+              - {label: "Description (HTML allowed)", name: "description", widget: "text"}
+              - {label: "Meta", name: "meta", widget: "string", required: false}
+              - {label: "Certificate file path", name: "cer", widget: "string", required: false}
+          - label: "Academic & Professional Certifications"
             name: "academic"
             widget: "list"
             fields:
-              - {label: "Certificate Name", name: "name", widget: "string"}
-              - {label: "Type (Image / PDF)", name: "type", widget: "string"}
-              - {label: "File Path (or Upload)", name: "url", widget: "file"}
-              - {label: "Description", name: "desc", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Stamp / Badge", name: "stamp", widget: "string", default: "CERTIFIED"}
+              - {label: "Date", name: "date", widget: "string"}
+              - {label: "Description (HTML allowed)", name: "description", widget: "text"}
+              - {label: "Meta", name: "meta", widget: "string", required: false}
+              - {label: "Certificate file path", name: "cer", widget: "string", required: false}
+          - label: "Pending & Upcoming items"
+            name: "pending"
+            widget: "list"
+            field: {label: "Item", name: "item", widget: "string"}

@@ -3,10 +3,14 @@ layout: default
 title: "404"
 permalink: /404.html
 ---
-<section class="hero">
+<section class="page-hero notfound">
   <div class="wrap">
     <p class="eyebrow">Case File · Not Found</p>
-    <h1>404</h1>
-    <p class="tagline">Requested page or evidence file not found. <a href="{{ '/' | relative_url }}">Return to Home</a>.</p>
+    <h1 class="notfound__code">404</h1>
+    <p class="tagline">Requested page or evidence file not found. The trail went cold — try one of these instead.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ '/' | relative_url }}">Return to Home</a>
+      <a class="btn btn--ghost" href="{{ '/log/' | relative_url }}">Browse Case Log</a>
+    </div>
   </div>
 </section>

@@ -1,0 +1,32 @@
+{% assign ext = e.cer | split: '.' | last | downcase %}
+<article class="award-card">
+  <div class="award-card__media">
+    <span class="stamp">{{ e.stamp }}</span>
+    {% if e.cer and ext == 'pdf' %}
+    <button class="award-thumb award-thumb--pdf" type="button" data-lightbox data-type="pdf" data-src="{{ e.cer | relative_url }}" data-title="{{ e.title | escape }}" aria-label="Open certificate PDF: {{ e.title | escape }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+      <span class="award-thumb__ext">PDF</span>
+      <span class="award-thumb__cta">Open certificate ↗</span>
+    </button>
+    {% elsif e.cer %}
+    <button class="award-thumb" type="button" data-lightbox data-type="image" data-src="{{ e.cer | relative_url }}" data-title="{{ e.title | escape }}" aria-label="View certificate image: {{ e.title | escape }}">
+      <img src="{{ e.cer | relative_url }}" alt="{{ e.title | escape }} certificate" loading="lazy" decoding="async">
+      <span class="award-thumb__hint">View certificate</span>
+    </button>
+    {% else %}
+    <div class="award-thumb award-thumb--none"><span>NO ARTIFACT ATTACHED</span></div>
+    {% endif %}
+  </div>
+
+  <div class="award-card__body">
+    <h3>{{ e.title }}</h3>
+    <p>{{ e.description }}</p>
+    <div class="meta">
+      <span>{{ e.date }}</span>
+      {% if e.meta %}<span>{{ e.meta }}</span>{% endif %}
+    </div>
+    {% if e.cer %}
+    <a class="award-card__link" href="{{ e.cer | relative_url }}" target="_blank" rel="noopener">Open in new tab ↗</a>
+    {% endif %}
+  </div>
+</article>

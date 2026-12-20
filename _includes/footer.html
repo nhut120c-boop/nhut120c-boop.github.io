@@ -1,5 +1,21 @@
 <footer class="site-footer">
-  <div class="wrap">
-    CASE#{{ site.case_no }} · LOG MAINTAINED BY {{ site.title | upcase }} · LAST BUILD {{ site.time | date: "%Y-%m-%d" }}
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong><span class="brand__dot" aria-hidden="true"></span>{{ site.title }}</strong>
+      <p>{{ site.tagline }}. Documenting CTF writeups, labs, and study notes as I learn.</p>
+    </div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/log/' | relative_url }}">Case Log</a>
+      <a href="{{ '/project/' | relative_url }}">Projects</a>
+      <a href="{{ '/exhibits/' | relative_url }}">Exhibits</a>
+      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <span>CASE#{{ site.case_no }}</span>
+    <span>Log maintained by {{ site.title }}</span>
+    <span>Last build {{ site.time | date: "%Y-%m-%d" }}</span>
   </div>
 </footer>

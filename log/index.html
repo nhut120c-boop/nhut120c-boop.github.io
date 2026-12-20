@@ -4,61 +4,61 @@ title: "Case Log"
 permalink: /log/
 ---
 
-<section class="hero" style="padding-bottom:30px;">
+{% assign writeup_count = 0 %}
+{% assign note_count = 0 %}
+{% for post in site.posts %}
+  {% if post.tags contains "writeup" %}{% assign writeup_count = writeup_count | plus: 1 %}{% endif %}
+  {% if post.tags contains "note" %}{% assign note_count = note_count | plus: 1 %}{% endif %}
+{% endfor %}
+
+<section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Case File · Log</p>
-    <h1 style="font-size:clamp(28px,5vw,42px);">Case Log</h1>
-    <p class="tagline">
-      CTF writeups, technical notes, and study logs.
-    </p>
+    <h1>Case Log</h1>
+    <p class="tagline">CTF writeups, technical notes, and study logs — documented as I learn.</p>
+    <div class="page-hero__stats">
+      <div class="stat"><strong>{{ site.posts | size }}</strong><span>Entries</span></div>
+      <div class="stat"><strong>{{ writeup_count }}</strong><span>CTF Writeups</span></div>
+      <div class="stat"><strong>{{ note_count }}</strong><span>Study Notes</span></div>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="block-head"><span class="idx">1</span><h2>CTF Writeups</h2></div>
-    <div class="log-list">
+    <div class="filter-bar" role="group" aria-label="Filter case log entries" data-filter-bar>
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span>{{ site.posts | size }}</span></button>
+      <button class="filter-btn" type="button" data-filter="writeup" aria-pressed="false">CTF Writeups <span>{{ writeup_count }}</span></button>
+      <button class="filter-btn" type="button" data-filter="note" aria-pressed="false">Study Notes <span>{{ note_count }}</span></button>
+    </div>
+
+    <p class="filter-status" id="filter-status" hidden>
+      Showing entries tagged <code id="filter-status-tag"></code>
+      <button class="filter-clear" id="filter-clear" type="button">Clear ×</button>
+    </p>
+
+    <div class="log-list" id="log-list">
       {% for post in site.posts %}
-        {% if post.tags contains "writeup" %}
-        <div class="log-row" onclick="window.location='{{ post.url | relative_url }}'">
-          <div class="date">{{ post.date | date: "%Y-%m-%d" }}</div>
-          <div class="entry">
-            <a href="{{ post.url | relative_url }}" class="title-link">{{ post.title }}</a>
-            {% if post.repo_url %}
-              <a href="{{ post.repo_url }}" target="_blank" rel="noopener" class="repo-link" onclick="event.stopPropagation();" style="margin-left: 10px; font-size: 13px; color: var(--evidence); text-decoration: none;">[Open GitHub Repo ↗]</a>
-            {% endif %}
-            {% if post.excerpt %}<div class="excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</div>{% endif %}
-          </div>
-          <div class="tags">
-            {% for t in post.tags %}<span class="pill" onclick="event.stopPropagation();">{{ t }}</span>{% endfor %}
-          </div>
+      <article class="log-row" data-tags="{{ post.tags | join: ' ' }}">
+        <time class="date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div class="entry">
+          <h3 class="entry__title"><a href="{{ post.url | relative_url }}" class="title-link">{{ post.title }}</a></h3>
+          {% if post.repo_url %}
+          <a class="repo-link" href="{{ post.repo_url }}" target="_blank" rel="noopener">Open GitHub Repo ↗</a>
+          {% endif %}
+          {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>{% endif %}
         </div>
-        {% endif %}
+        <div class="tags">
+          {% for t in post.tags %}<span class="pill pill--tag">{{ t }}</span>{% endfor %}
+        </div>
+      </article>
       {% endfor %}
     </div>
 
-    <div class="block-head" style="margin-top: 40px;"><span class="idx">2</span><h2>Study Notes</h2></div>
-    <div class="log-list">
-      {% for post in site.posts %}
-        {% if post.tags contains "note" %}
-        <div class="log-row" onclick="window.location='{{ post.url | relative_url }}'">
-          <div class="date">{{ post.date | date: "%Y-%m-%d" }}</div>
-          <div class="entry">
-            <a href="{{ post.url | relative_url }}" class="title-link">{{ post.title }}</a>
-            {% if post.repo_url %}
-              <a href="{{ post.repo_url }}" target="_blank" rel="noopener" class="repo-link" onclick="event.stopPropagation();" style="margin-left: 10px; font-size: 13px; color: var(--evidence); text-decoration: none;">[Open GitHub Repo ↗]</a>
-            {% endif %}
-            {% if post.excerpt %}<div class="excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</div>{% endif %}
-          </div>
-          <div class="tags">
-            {% for t in post.tags %}<span class="pill" onclick="event.stopPropagation();">{{ t }}</span>{% endfor %}
-          </div>
-        </div>
-        {% endif %}
-      {% endfor %}
-    </div>
+    <p class="empty-state" id="log-empty" hidden>No entries in this category yet — check back soon.</p>
+
     {% if site.posts.size == 0 %}
-    <p style="color:var(--paper-dim);">No log entries found. Add new files to <code style="font-family:var(--font-mono);color:var(--evidence);">_posts/</code>.</p>
+    <p class="empty-state">No log entries found. Add new files to <code>_posts/</code>.</p>
     {% endif %}
   </div>
 </section>

@@ -1,42 +1,50 @@
 ---
 layout: default
-title: "Project"
+title: "Projects"
 permalink: /project/
 ---
 
-<section class="hero" style="padding-bottom:30px;">
+{% assign projects = site.projects | sort: "date" | reverse %}
+
+<section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">Portfolio · Project</p>
-    <h1 style="font-size:clamp(28px,5vw,42px);">Project</h1>
-    <p class="tagline">
-      A collection of personal projects, practical labs, and security tools.
-    </p>
+    <p class="eyebrow">Portfolio · Projects</p>
+    <h1>Projects</h1>
+    <p class="tagline">A collection of personal projects, practical labs, and security tools.</p>
+    <div class="page-hero__stats">
+      <div class="stat"><strong>{{ projects | size }}</strong><span>Projects</span></div>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="block-head"><span class="idx">1</span><h2>All Projects</h2></div>
+    <div class="block-head">
+      <span class="idx">01</span>
+      <h2>All Projects</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+    </div>
+
     <div class="log-list">
-      {% for project in site.projects %}
-        <div class="log-row" onclick="window.location='{{ project.url | relative_url }}'">
-          <div class="date">{{ project.date | date: "%Y-%m-%d" }}</div>
-          <div class="entry">
-            <a href="{{ project.url | relative_url }}" class="title-link">{{ project.title }}</a>
-            {% if project.repo_url %}
-              <a href="{{ project.repo_url }}" target="_blank" rel="noopener" class="repo-link" onclick="event.stopPropagation();" style="margin-left: 10px; font-size: 13px; color: var(--evidence); text-decoration: none;">[Open GitHub Repo ↗]</a>
-            {% endif %}
-            {% if project.excerpt %}<div class="excerpt">{{ project.excerpt | strip_html | truncatewords: 26 }}</div>{% endif %}
-          </div>
-          <div class="tags">
-            {% for t in project.tags %}<span class="pill" onclick="event.stopPropagation();">{{ t }}</span>{% endfor %}
-          </div>
+      {% for project in projects %}
+      <article class="log-row" data-tags="{{ project.tags | join: ' ' }}">
+        <time class="date" datetime="{{ project.date | date: '%Y-%m-%d' }}">{{ project.date | date: "%Y-%m-%d" }}</time>
+        <div class="entry">
+          <h3 class="entry__title"><a href="{{ project.url | relative_url }}" class="title-link">{{ project.title }}</a></h3>
+          {% if project.repo_url %}
+          <a class="repo-link" href="{{ project.repo_url }}" target="_blank" rel="noopener">Open GitHub Repo ↗</a>
+          {% endif %}
+          {% if project.excerpt %}<p class="excerpt">{{ project.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>{% endif %}
         </div>
+        <div class="tags">
+          {% for t in project.tags %}<span class="pill pill--tag">{{ t }}</span>{% endfor %}
+        </div>
+      </article>
       {% endfor %}
     </div>
 
-    {% if site.projects.size == 0 %}
-    <p style="color:var(--paper-dim);">No projects found yet. Add new files via Projects in Admin or _projects/.</p>
+    {% if projects.size == 0 %}
+    <p class="empty-state">No projects found yet. Add new files in <code>_projects/</code> or via the Admin panel.</p>
     {% endif %}
   </div>
 </section>

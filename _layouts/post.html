@@ -1,32 +1,91 @@
 ---
 layout: default
 ---
-<article>
+{% assign is_project = false %}
+{% if page.collection == 'projects' %}{% assign is_project = true %}{% endif %}
+{% assign read_words = content | strip_html | number_of_words %}
+{% assign read_min = read_words | plus: 199 | divided_by: 200 %}
+
+<article class="post">
   <header class="post-header">
-    <div class="wrap">
-      <div class="post-meta">
-        LOG ENTRY · {{ page.date | date: "%Y-%m-%d" }}
-        {% if page.category %} · {{ page.category | upcase }}{% endif %}
-      </div>
+    <div class="wrap wrap--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        {% if is_project %}
+        <a href="{{ '/project/' | relative_url }}">Projects</a>
+        {% else %}
+        <a href="{{ '/log/' | relative_url }}">Case Log</a>
+        {% endif %}
+        <span aria-hidden="true">/</span>
+        <span class="breadcrumbs__current" aria-current="page">{{ page.title | truncate: 44 }}</span>
+      </nav>
+
+      <p class="post-meta">
+        <span class="post-meta__pill">{% if is_project %}PROJECT{% else %}LOG ENTRY{% endif %}</span>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %d, %Y" }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ read_min }} min read</span>
+        {% if page.category %}<span aria-hidden="true">·</span><span>{{ page.category | upcase }}</span>{% endif %}
+      </p>
+
       <h1>{{ page.title }}</h1>
+
       {% if page.tags %}
       <div class="post-tags">
-        {% for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}
+        {% for t in page.tags %}<a class="pill" href="{{ '/log/' | relative_url }}?tag={{ t | uri_escape }}">#{{ t }}</a>{% endfor %}
       </div>
       {% endif %}
     </div>
   </header>
 
   <div class="post-content">
-    <div class="wrap" id="markdown-container">
+    <div class="wrap wrap--narrow" id="markdown-container">
       {{ content }}
-
     </div>
   </div>
 
-  <div class="post-footer">
-    <div class="wrap">
-      <a class="back-link" href="{{ '/log/' | relative_url }}">&larr; Back to Case Log</a>
+  <footer class="post-footer">
+    <div class="wrap wrap--narrow">
+      {% if is_project %}
+        {% if page.repo_url %}
+        <div class="post-cta">
+          <a class="btn btn--primary" href="{{ page.repo_url }}" target="_blank" rel="noopener">View source on GitHub ↗</a>
+        </div>
+        {% endif %}
+      {% else %}
+        {% if page.repo_url %}
+        <div class="post-cta">
+          <a class="btn btn--primary" href="{{ page.repo_url }}" target="_blank" rel="noopener">Open GitHub Repo ↗</a>
+        </div>
+        {% endif %}
+        {% if page.previous or page.next %}
+        <nav class="post-nav" aria-label="More log entries">
+          {% if page.previous %}
+          <a class="post-nav__item" href="{{ page.previous.url | relative_url }}">
+            <span class="post-nav__label">← Previous entry</span>
+            <span class="post-nav__title">{{ page.previous.title }}</span>
+          </a>
+          {% else %}
+          <span class="post-nav__item post-nav__item--ghost" aria-hidden="true"></span>
+          {% endif %}
+          {% if page.next %}
+          <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+            <span class="post-nav__label">Next entry →</span>
+            <span class="post-nav__title">{{ page.next.title }}</span>
+          </a>
+          {% else %}
+          <span class="post-nav__item post-nav__item--ghost" aria-hidden="true"></span>
+          {% endif %}
+        </nav>
+        {% endif %}
+      {% endif %}
+
+      {% if is_project %}
+      <a class="back-link" href="{{ '/project/' | relative_url }}">← Back to Projects</a>
+      {% else %}
+      <a class="back-link" href="{{ '/log/' | relative_url }}">← Back to Case Log</a>
+      {% endif %}
     </div>
-  </div>
+  </footer>
 </article>

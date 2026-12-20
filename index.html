@@ -3,33 +3,41 @@ layout: default
 title: "Home"
 ---
 
-<div class="scan-banner" aria-hidden="true">
-  <div class="scan-banner__grid"></div>
-  <div class="scan-banner__sweep"></div>
-  <div class="scan-banner__tape"></div>
-  <div class="scan-banner__stamp">CASE<br>OPENED<br>2026</div>
-</div>
-
 <section class="hero">
-  <div class="wrap hero__row">
+  <div class="wrap hero__grid">
     <div class="hero__main">
       <p class="eyebrow">Case File · Opened 2026</p>
-      <h1>{{ site.title }}</h1>
-      <p class="typeline">
-        <span class="typeline__prompt">&gt;</span>
-        <span class="typeline__text" id="typeline-text"></span><span class="typeline__cursor">_</span>
-      </p>
+      <h1 class="hero__title">{{ site.title }}</h1>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal__bar"><span></span><span></span><span></span><em>zerod@casefile:~</em></div>
+        <p class="typeline">
+          <span class="typeline__prompt">$</span>
+          <span class="typeline__text" id="typeline-text"></span><span class="typeline__cursor">_</span>
+        </p>
+      </div>
+
       <p class="tagline">
         Information Security student at KMA, building a solid foundation in
         <strong>Blue Team / SOC / DFIR</strong>. Learning through practice: CTF, labs, and technical notes —
         with the goal of starting in SOC and advancing into digital forensics and incident response.
       </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ '/log/' | relative_url }}">
+          Read the Case Log
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub Profile ↗</a>
+      </div>
     </div>
 
     <div class="hero__photo">
       <div class="photo-card">
-        <img src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="{{ site.title }}">
-        <span class="photo-card__tag">SUBJECT</span>
+        <img src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Portrait of {{ site.title }}" width="260" height="312">
+        <span class="photo-card__frame" aria-hidden="true"></span>
+        <span class="photo-card__scan" aria-hidden="true"></span>
+        <span class="photo-card__tag">SUBJECT · zerod</span>
       </div>
     </div>
   </div>
@@ -44,96 +52,185 @@ title: "Home"
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="focus">
   <div class="wrap">
-    <div class="block-head"><span class="idx">01</span><h2>Focus Areas</h2></div>
+    <div class="block-head">
+      <span class="idx">01</span>
+      <h2>Focus Areas</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+    </div>
+
     <div class="exhibit-grid">
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-01</span>
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-01</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+        </div>
         <h3>SOC Alert Triage</h3>
         <p>Alert analysis, priority triaging, and proactive defense.</p>
-      </div>
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-02</span>
+      </article>
+
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-02</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg>
+          </span>
+        </div>
         <h3>DFIR</h3>
         <p>Digital Forensics and Incident Response — collecting and analyzing digital evidence.</p>
-      </div>
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-03</span>
+      </article>
+
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-03</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="12" rx="5"/><path d="M9 7 7.5 4.5M15 7l1.5-2.5M3 11h4M17 11h4M3 16h4M17 16h4M12 11v6"/></svg>
+          </span>
+        </div>
         <h3>Malware Analysis</h3>
         <p>Basic malware analysis: behavior, indicators, static/dynamic analysis.</p>
-      </div>
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-04</span>
+      </article>
+
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-04</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </span>
+        </div>
         <h3>Windows Forensics</h3>
         <p>Windows system artifacts: registry, event logs, filesystem timeline.</p>
-      </div>
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-05</span>
+      </article>
+
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-05</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg>
+          </span>
+        </div>
         <h3>Network Traffic Analysis</h3>
         <p>Reading and analyzing network traffic, detecting anomalies.</p>
-      </div>
-      <div class="exhibit-card">
-        <span class="tag">EXHIBIT-06</span>
-        <h3>CTF & Practical Labs</h3>
+      </article>
+
+      <article class="exhibit-card">
+        <div class="exhibit-card__top">
+          <span class="tag">EXHIBIT-06</span>
+          <span class="exhibit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg>
+          </span>
+        </div>
+        <h3>CTF &amp; Practical Labs</h3>
         <p>CTF writeups and practical labs to hone investigative thinking and documentation skills.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="idx">02</span>
+      <h2>Tools &amp; Skills</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="panel pill-group">
+        <h4>Tools</h4>
+        <div class="pills">
+          <span class="pill">Wireshark</span>
+          <span class="pill">Autopsy</span>
+          <span class="pill">FTK Imager</span>
+          <span class="pill">Windows</span>
+          <span class="pill">Linux</span>
+          <span class="pill">Git</span>
+        </div>
+      </div>
+
+      <div class="panel pill-group">
+        <h4>Languages / Scripting</h4>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">C++</span>
+          <span class="pill">Bash</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="repos">
   <div class="wrap">
-    <div class="block-head"><span class="idx">02</span><h2>Tools &amp; Skills</h2></div>
-
-    <div class="pill-group">
-      <h4>Tools</h4>
-      <div class="pills">
-        <span class="pill">Wireshark</span>
-        <span class="pill">Autopsy</span>
-        <span class="pill">FTK Imager</span>
-        <span class="pill">Windows</span>
-        <span class="pill">Linux</span>
-        <span class="pill">Git</span>
-      </div>
+    <div class="block-head">
+      <span class="idx">03</span>
+      <h2>Featured Repositories</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
     </div>
 
-    <div class="pill-group">
-      <h4>Languages / Scripting</h4>
-      <div class="pills">
-        <span class="pill">Python</span>
-        <span class="pill">C++</span>
-        <span class="pill">Bash</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="block-head"><span class="idx">03</span><h2>Featured Repositories</h2></div>
     <div class="repo-list">
       {% for r in site.data.repos %}
-      <div class="repo-row">
-        <div>
-          <div class="name"><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a></div>
-          <div class="desc">{{ r.desc }}</div>
-        </div>
-        <div class="lang">{{ r.lang }}</div>
-      </div>
+      <a class="repo-row" href="{{ r.url }}" target="_blank" rel="noopener">
+        <span class="repo-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path d="M5 16a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span class="repo-row__body">
+          <span class="name">{{ r.name }}</span>
+          <span class="desc">{{ r.desc }}</span>
+        </span>
+        <span class="repo-row__meta">
+          <span class="lang">{{ r.lang }}</span>
+          <span class="repo-row__arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="contact">
   <div class="wrap">
-    <div class="block-head"><span class="idx">04</span><h2>Contact</h2></div>
-    <div class="contact-row">
-      <a href="mailto:{{ site.email }}">✉ {{ site.email }}</a>
-      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">⌥ @{{ site.github_username }}</a>
-      <a href="{{ '/log/' | relative_url }}">▤ Case Log</a>
-      <a href="{{ '/exhibits/' | relative_url }}">★ Exhibits</a>
+    <div class="block-head">
+      <span class="idx">04</span>
+      <h2>Contact</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:{{ site.email }}">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </span>
+        <span class="contact-card__label">Email</span>
+        <strong>{{ site.email }}</strong>
+      </a>
+
+      <a class="contact-card" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </span>
+        <span class="contact-card__label">GitHub</span>
+        <strong>@{{ site.github_username }}</strong>
+      </a>
+
+      <a class="contact-card" href="{{ '/log/' | relative_url }}">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M2 4h20v3H2z"/><path d="M10 11h4"/></svg>
+        </span>
+        <span class="contact-card__label">Writing</span>
+        <strong>Case Log &amp; Writeups</strong>
+      </a>
+
+      <a class="contact-card" href="{{ '/exhibits/' | relative_url }}">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3Z"/></svg>
+        </span>
+        <span class="contact-card__label">Honors</span>
+        <strong>Exhibits &amp; Certificates</strong>
+      </a>
     </div>
   </div>
 </section>

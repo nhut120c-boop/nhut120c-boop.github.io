@@ -1,12 +1,29 @@
-<nav class="site-nav">
-  <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}"><span class="dot"></span>{{ site.short_name }}</a>
-    <div class="tabs">
-      <a href="{{ '/' | relative_url }}" class="{% if page.url == '/' %}active{% endif %}">Home</a>
-      <a href="{{ '/log/' | relative_url }}" class="{% if page.url contains '/log' %}active{% endif %}">Case Log</a>
-      <a href="{{ '/project/' | relative_url }}" class="{% if page.url contains '/project' %}active{% endif %}">Project</a>
-      <a href="{{ '/exhibits/' | relative_url }}" class="{% if page.url contains '/exhibits' %}active{% endif %}">Exhibits</a>
-    </div>
-    <div class="case-id">CASE#{{ site.case_no }}</div>
+<header class="site-header" id="site-header">
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Home">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="brand__name">{{ site.short_name }}</span>
+      <span class="brand__sub" aria-hidden="true">/casefile</span>
+    </a>
+
+    <nav class="nav" id="nav-menu" aria-label="Main navigation">
+      <ul class="tabs">
+        <li><a href="{{ '/' | relative_url }}" class="{% if page.url == '/' %}is-active{% endif %}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ '/log/' | relative_url }}" class="{% if page.url contains '/log' %}is-active{% endif %}"{% if page.url contains '/log' %} aria-current="page"{% endif %}>Case Log</a></li>
+        <li><a href="{{ '/project/' | relative_url }}" class="{% if page.url contains '/project' %}is-active{% endif %}"{% if page.url contains '/project' %} aria-current="page"{% endif %}>Projects</a></li>
+        <li><a href="{{ '/exhibits/' | relative_url }}" class="{% if page.url contains '/exhibits' %}is-active{% endif %}"{% if page.url contains '/exhibits' %} aria-current="page"{% endif %}>Exhibits</a></li>
+      </ul>
+      <div class="nav__foot">
+        <span class="nav__case">CASE#{{ site.case_no }}</span>
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <span class="case-id" aria-hidden="true">CASE#{{ site.case_no }}</span>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-</nav>
+</header>

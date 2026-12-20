@@ -4,8 +4,10 @@ tagline: "InfoSec Student — Blue Team / SOC / DFIR"
 description: "Case file & log of Le Minh Nhut — Information Security student at KMA, Blue Team / SOC / DFIR, CTF Team Lead for NovaRun."
 email: nhut120c@gmail.com
 github_username: nhut120c-boop
-url: ""
+lang: en
+url: "https://nhut120c-boop.github.io"
 baseurl: ""
+timezone: Asia/Ho_Chi_Minh
 
 # ---- Bio / status line (used on homepage) ----
 role: "Information Security Student"
@@ -34,6 +36,11 @@ defaults:
   - scope:
       path: ""
       type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "projects"
     values:
       layout: "post"
   - scope:

@@ -4,108 +4,77 @@ title: "Exhibits"
 permalink: /exhibits/
 ---
 
-<section class="hero" style="padding-bottom:30px;">
+{% assign ex = site.data.exhibits %}
+{% assign total = ex.ctf.size | plus: ex.ai.size | plus: ex.academic.size %}
+{% assign cert_count = 0 %}
+{% for e in ex.ctf %}{% if e.cer %}{% assign cert_count = cert_count | plus: 1 %}{% endif %}{% endfor %}
+{% for e in ex.ai %}{% if e.cer %}{% assign cert_count = cert_count | plus: 1 %}{% endif %}{% endfor %}
+{% for e in ex.academic %}{% if e.cer %}{% assign cert_count = cert_count | plus: 1 %}{% endif %}{% endfor %}
+
+<section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Case File · Exhibits</p>
-    <h1 style="font-size:clamp(28px,5vw,42px);">Achievements &amp; Honors</h1>
-    <p class="tagline">
-      A record of achievements, awards, certifications, and milestones in competitions and academic pursuits.
-    </p>
+    <h1>Achievements &amp; Honors</h1>
+    <p class="tagline">A record of achievements, awards, certifications, and milestones in competitions and academic pursuits.</p>
+    <div class="page-hero__stats">
+      <div class="stat"><strong>{{ total }}</strong><span>Exhibits</span></div>
+      <div class="stat"><strong>{{ cert_count }}</strong><span>Certificates</span></div>
+      <div class="stat"><strong>{{ ex.ctf.size }}</strong><span>CTF Events</span></div>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="block-head"><span class="idx">A</span><h2>CTF Competitions &amp; Tournaments</h2></div>
-
-    {% for e in site.data.exhibits.ctf %}
-    <div class="exhibit-featured">
-      <span class="stamp">{{ e.stamp }}</span>
-      <h3>{{ e.title }}</h3>
-      <p>{{ e.description }}</p>
-
-      {% if e.cer %}
-      <div class="cer-preview" style="margin: 18px 0;">
-        {% if e.cer contains '.pdf' %}
-          <iframe src="{{ e.cer | relative_url }}" width="100%" height="450px" style="border: 1px solid var(--ink-line); border-radius: 8px; background: #fff;"></iframe>
-        {% else %}
-          <img src="{{ e.cer | relative_url }}" alt="{{ e.title }}" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--ink-line);">
-        {% endif %}
-      </div>
-      {% endif %}
-
-      <div class="meta">
-        {{ e.date }}{% if e.meta %} · {{ e.meta }}{% endif %}
-        {% if e.cer %} · <a href="{{ e.cer | relative_url }}" target="_blank">📄 View Fullscreen</a>{% endif %}
-      </div>
+    <div class="block-head">
+      <span class="idx">A</span>
+      <h2>CTF Competitions &amp; Tournaments</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+      <span class="count">{{ ex.ctf.size }}</span>
     </div>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="block" style="padding-top:0;">
-  <div class="wrap">
-    <div class="block-head"><span class="idx">B</span><h2>AI & Hackathon</h2></div>
-
-    {% for e in site.data.exhibits.ai %}
-    <div class="exhibit-featured">
-      <span class="stamp">{{ e.stamp }}</span>
-      <h3>{{ e.title }}</h3>
-      <p>{{ e.description }}</p>
-
-      {% if e.cer %}
-      <div class="cer-preview" style="margin: 18px 0;">
-        {% if e.cer contains '.pdf' %}
-          <iframe src="{{ e.cer | relative_url }}" width="100%" height="450px" style="border: 1px solid var(--ink-line); border-radius: 8px; background: #fff;"></iframe>
-        {% else %}
-          <img src="{{ e.cer | relative_url }}" alt="{{ e.title }}" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--ink-line);">
-        {% endif %}
-      </div>
-      {% endif %}
-
-      <div class="meta">
-        {{ e.date }}{% if e.meta %} · {{ e.meta }}{% endif %}
-        {% if e.cer %} · <a href="{{ e.cer | relative_url }}" target="_blank">📄 View Fullscreen</a>{% endif %}
-      </div>
+    <div class="award-grid">
+      {% for e in ex.ctf %}{% include award-card.html e=e %}{% endfor %}
     </div>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="block" style="padding-top:0;">
-  <div class="wrap">
-    <div class="block-head"><span class="idx">C</span><h2>Academic &amp; Professional Certifications</h2></div>
-
-    {% for e in site.data.exhibits.academic %}
-    <div class="exhibit-featured">
-      <span class="stamp">{{ e.stamp }}</span>
-      <h3>{{ e.title }}</h3>
-      <p>{{ e.description }}</p>
-
-      {% if e.cer %}
-      <div class="cer-preview" style="margin: 18px 0;">
-        {% if e.cer contains '.pdf' %}
-          <iframe src="{{ e.cer | relative_url }}" width="100%" height="450px" style="border: 1px solid var(--ink-line); border-radius: 8px; background: #fff;"></iframe>
-        {% else %}
-          <img src="{{ e.cer | relative_url }}" alt="{{ e.title }}" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--ink-line);">
-        {% endif %}
-      </div>
-      {% endif %}
-
-      <div class="meta">
-        {{ e.date }}{% if e.meta %} · {{ e.meta }}{% endif %}
-        {% if e.cer %} · <a href="{{ e.cer | relative_url }}" target="_blank">📄 View Fullscreen</a>{% endif %}
-      </div>
-    </div>
-    {% endfor %}
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="block-head"><span class="idx">D</span><h2>Pending &amp; Upcoming</h2></div>
-    <div class="exhibit-grid">
-      {% for p in site.data.exhibits.pending %}
+    <div class="block-head">
+      <span class="idx">B</span>
+      <h2>AI &amp; Hackathon</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+      <span class="count">{{ ex.ai.size }}</span>
+    </div>
+    <div class="award-grid">
+      {% for e in ex.ai %}{% include award-card.html e=e %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="idx">C</span>
+      <h2>Academic &amp; Professional Certifications</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+      <span class="count">{{ ex.academic.size }}</span>
+    </div>
+    <div class="award-grid">
+      {% for e in ex.academic %}{% include award-card.html e=e %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="idx">D</span>
+      <h2>Pending &amp; Upcoming</h2>
+      <span class="block-head__rule" aria-hidden="true"></span>
+    </div>
+    <div class="pending-grid">
+      {% for p in ex.pending %}
       <div class="exhibit-pending">
         <span class="lbl">{{ p }}</span>
         <span class="status">Pending</span>
