@@ -1,6 +1,10 @@
 # ============================================================
 # EXHIBITS — Data for Achievements & Honors
 # ============================================================
+# cer   : the real artifact (image or PDF) — opened in the lightbox / new tab
+# thumb : optional preview image, used for PDFs so the card shows a
+#         real certificate preview instead of a plain "PDF" tile
+# ============================================================
 
 ctf:
   - title: "NovaRun — CTF Team"
@@ -22,7 +26,7 @@ ctf:
     cer: "/cer/bcs-ctf-2026.jpg"
 
   - title: "V1T CTF 2026"
-    stamp: "CERTIFICATE"
+    stamp: "RANK #136"
     date: "2026"
     description: >
       Certificate of Participation - V1T CTF 2026. Player: zerod (Team: NovaRun). Rank: 136th / 951.
@@ -30,28 +34,29 @@ ctf:
     cer: "/cer/v1tctf2026.png"
 
   - title: "0xV01D CTF"
-    stamp: "CERTIFICATE"
+    stamp: "RANK #44"
     date: "2026"
     description: >
       Jordanian Cybersecurity Competition: 0xV01D CTF. Certificate of Participation presented to Team NovaRun. Finished at 44th Place.
     meta: "Domain: CTF"
     cer: "/cer/0xv01d_ctf.jpg"
 
-  - title: "TJCTF 2026 Certificate"
-    stamp: "CERTIFICATE"
+  - title: "TJCTF 2026"
+    stamp: "RANK #106"
     date: "2026"
     description: >
-      Certificate of Participation and Completion for the TJCTF 2026 competition.
+      Certificate of Participation and Completion for TJCTF 2026. Player: Le Minh Nhut (Team: NovaRun). Placed 106th overall.
     meta: "Domain: CTF"
     cer: "/cer/tjctf-2026-certificate-le-minh-nhut.pdf"
+    thumb: "/cer/previews/tjctf-2026.jpg"
 
   - title: "BroncoCTF 2026"
-    stamp: "CERTIFICATE"
+    stamp: "RANK #94"
     date: "2026"
     description: >
       Santa Clara University's 7th CTF: BroncoCTF 2026. Player zeroD (Team NovaRun). Ranked #94, solving 40/45 challenges.
     meta: "Domain: CTF"
-    cer: "/cer/broncoctf.png"
+    cer: "/cer/broncoctf-2026.jpg"
 
 ai:
   - title: "AI Riser Vietnam 2026"
@@ -63,6 +68,7 @@ ai:
       Awarded the Silver Tier gift set.
     meta: "Domain: AI · Organizer: Google"
     cer: "/cer/ai-riser.pdf"
+    thumb: "/cer/previews/ai-riser.jpg"
 
 academic:
   - title: "Cisco Networking Academy — Networking Basics"
@@ -71,15 +77,19 @@ academic:
     description: >
       Course completion certificate for Networking Basics issued by Cisco Networking Academy. Covers fundamental computer networking concepts, network protocols (IPv4, IPv6, TCP/IP, Ethernet), network architecture, and basic device configuration.
     meta: "Domain: Networking · Organizer: Cisco Networking Academy"
-    cer: "/cer/NetworkingBasicsUpdate20261113-21-rbi0y3.pdf"
+    cer: "/cer/cisco-networking-basics-2026.pdf"
+    thumb: "/cer/previews/cisco-networking-basics-2026.jpg"
 
-  - title: "Professional Certification"
-    stamp: "CERTIFIED"
-    date: "2026"
+  - title: "CTIGA — Certified Threat Intelligence & Governance Analyst"
+    stamp: "CTIGA"
+    date: "02/2026"
     description: >
-      Professional Certificate in Cybersecurity / Information Technology.
-    meta: "Domain: Security / IT"
-    cer: "/cer/certified_certificate.pdf"
+      Certified Threat Intelligence &amp; Governance Analyst, issued by Red Team Leaders.
+      Completed all exam requirements covering threat intelligence lifecycle, governance,
+      and analyst tradecraft.
+    meta: "Domain: Threat Intelligence · Issuer: Red Team Leaders"
+    cer: "/cer/ctiga-2026.pdf"
+    thumb: "/cer/previews/ctiga-2026.jpg"
 
 pending:
   - "Individual CTF Awards"

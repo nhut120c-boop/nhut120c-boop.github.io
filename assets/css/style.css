@@ -1719,6 +1719,34 @@ a.post-nav__item:hover .post-nav__title{ color: var(--amber-2); }
 .award-card:hover .award-thumb__hint,
 .award-thumb:focus-visible .award-thumb__hint{ opacity: 1; transform: translate(-50%, 0); }
 
+/* PDF with a rendered preview image: show the real document, whole */
+.award-thumb--doc{
+  background: #0C1420;
+}
+.award-thumb--doc img{
+  padding: 9px;
+  object-fit: contain;
+  background: #0C1420;
+  filter: none;
+}
+.award-card:hover .award-thumb--doc img{ filter: none; }
+.award-thumb__badge{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border: 1px solid rgba(242,180,92,.4);
+  border-radius: 5px;
+  background: rgba(7,10,16,.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--amber-2);
+}
+
 .award-thumb--pdf{
   display: flex;
   flex-direction: column;

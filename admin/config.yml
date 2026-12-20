@@ -50,6 +50,7 @@ collections:
               - {label: "Description (HTML allowed)", name: "description", widget: "text"}
               - {label: "Meta", name: "meta", widget: "string", required: false}
               - {label: "Certificate file path", name: "cer", widget: "string", required: false, hint: "e.g. /cer/my-certificate.pdf or /cer/my-certificate.jpg"}
+              - {label: "Preview image (PDF only)", name: "thumb", widget: "string", required: false, hint: "e.g. /cer/previews/my-certificate.jpg — shows a real preview instead of a PDF icon"}
           - label: "AI & Hackathon Exhibits"
             name: "ai"
             widget: "list"
@@ -60,6 +61,7 @@ collections:
               - {label: "Description (HTML allowed)", name: "description", widget: "text"}
               - {label: "Meta", name: "meta", widget: "string", required: false}
               - {label: "Certificate file path", name: "cer", widget: "string", required: false}
+              - {label: "Preview image (PDF only)", name: "thumb", widget: "string", required: false, hint: "e.g. /cer/previews/my-certificate.jpg"}
           - label: "Academic & Professional Certifications"
             name: "academic"
             widget: "list"
@@ -70,6 +72,7 @@ collections:
               - {label: "Description (HTML allowed)", name: "description", widget: "text"}
               - {label: "Meta", name: "meta", widget: "string", required: false}
               - {label: "Certificate file path", name: "cer", widget: "string", required: false}
+              - {label: "Preview image (PDF only)", name: "thumb", widget: "string", required: false, hint: "e.g. /cer/previews/my-certificate.jpg"}
           - label: "Pending & Upcoming items"
             name: "pending"
             widget: "list"
