@@ -1554,7 +1554,13 @@ a.pill:hover{ text-decoration: none; }
   font-family: var(--font-mono);
   font-size: 13px;
 }
-.post-cta{ margin-bottom: 20px; }
+.post-cta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
 .post-nav{
   display: grid;
   grid-template-columns: 1fr 1fr;
